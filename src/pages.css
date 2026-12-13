@@ -1,0 +1,82 @@
+.auth-shell { min-height: 100dvh; display: grid; grid-template-columns: 52% 1fr; background: white; padding: 22px }
+.auth-stage {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 26px; color: #fff;
+  background: #150931; display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(34px, 4vw, 76px); padding-bottom: clamp(60px, 6vw, 100px);
+}
+.auth-stage .art { object-position: 76% 50%; z-index: -2 }
+.auth-stage::before {
+  position: absolute; inset: 0; content: ""; z-index: -1;
+  background: linear-gradient(0deg, #0a041efa 0%, #11072585 37%, #0e06200c 65%, #0c062b7d 100%);
+}
+.auth-stage .brand { font-size: 31px }
+.auth-stage .brand img { background: white; padding: 3px; border-radius: 12px }
+.auth-stage h1 { font-size: clamp(58px, 6vw, 100px); line-height: .98; font-weight: 800; letter-spacing: -.06em }
+.auth-stage h1 em { color: var(--lime); font-style: normal }
+.auth-stage p { color: #f7f6ff; margin-top: 19px; font-size: 17px }
+.auth-form { padding: 55px 9%; display: grid; place-items: center }
+.auth-form h2 { font-size: clamp(30px, 3vw, 38px) }
+.auth-form .control, .auth-form .primary { height: 50px; font-size: 16px }
+.auth-form .control input { font-size: 15px }
+.page-heading { margin: 40px 0 28px; display: flex; justify-content: space-between; gap: 12px; align-items: center }
+.narrow { max-width: 1020px; margin-inline: auto }
+.preview { position: relative; height: 135px; border-radius: 13px; overflow: hidden }
+.event-meta { display: grid; gap: 6px; font-size: 14px; color: #58586a }
+.ticket-step { padding: 18px 0; border-block: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; margin: 22px 0 }
+.ticket-step input { appearance: textfield; padding: 0; margin: 0; width: 64px; height: 38px; text-align: center; border: none; font-size: 18px; font-weight: 700 }
+.ticket-step input::-webkit-inner-spin-button { appearance: none }
+.ticket-step button { border: 1px solid var(--border); border-radius: 50%; color: var(--purple) }
+.ticket-step svg { width: 17px }
+.success-icon { margin: 10px auto 20px; width: 62px; height: 62px; background: #def7e9; color: #137548 }
+.receipt { display: flex; align-items: stretch }
+.receipt-art { width: 27%; position: relative; overflow: hidden; flex: none }
+.receipt-art img { object-position: 72% center }
+.receipt section { flex: 1; padding: 28px; min-width: 0 }
+.status { color: #16664a; background: #e4f8ec; border-radius: 40px; padding: 5px 11px; font-size: 12px; font-weight: 750 }
+.status.quiet { color: var(--muted); background: #f1f0f6 }
+.stub {
+  position: relative; border-left: 2px dashed var(--border); display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 3px; padding: 25px; min-width: 23%; font-size: 14px;
+}
+.stub::before, .stub::after {
+  content: ""; position: absolute; width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--border);
+  background: #f9f9fc; left: -12px; top: -12px;
+}
+.stub::after { bottom: -12px; top: auto }
+.stub button { margin-top: 18px; color: #b21e43 }
+.manage-list article { display: flex; align-items: center; gap: 24px; padding: 20px 24px; overflow-wrap: anywhere }
+.manage-list article + article { border-top: 1px solid var(--border) }
+.manage-list h3 { font-size: 18px; margin: 3px 0 }
+.manage-art { flex: none; position: relative; overflow: hidden; width: 125px; aspect-ratio: 1.55; border-radius: 11px }
+.inventory { width: 100px; flex: none }
+.manage-list svg { width: 16px }
+.manage-list .actions { flex: none }
+@media (max-width: 1023px) {
+  .auth-stage { display: none }
+  .auth-shell { grid-template-columns: 1fr; padding: 0 }
+  .auth-form { padding: 32px 6% }
+  .manage-list article { flex-wrap: wrap; gap: 14px; padding: 18px }
+  .manage-list .actions { width: 100% }
+  .manage-list .grow { flex: 1 }
+  .receipt section { padding: 21px }
+  .stub { padding: 18px }
+}
+@media (max-width: 710px) {
+  .receipt { flex-direction: column }
+  .receipt-art { width: 100%; height: 150px }
+  .stub { border-left: 0; border-top: 2px dashed var(--border); flex-direction: row; justify-content: flex-start; gap: 10px; flex-wrap: wrap }
+  .stub button { margin: 0 0 0 auto }
+  .stub strong { font-size: 19px }
+  .stub::after { left: auto; right: -12px; top: -12px }
+  .manage-art { width: 83px; aspect-ratio: 1 }
+  .inventory { display: flex; align-items: center; gap: 10px; width: 100% }
+  .manage-list .actions { justify-content: flex-start }
+  .page-heading { margin: 25px 0 20px }
+  .page-heading .primary { padding-inline: 12px }
+  .page-heading h1 { font-size: 23px }
+}
+@media (max-width: 370px) {
+  .page-heading { flex-wrap: wrap }
+  .manage-list .actions { gap: 5px }
+  .actions button { padding-inline: 9px; font-size: 13px }
+}

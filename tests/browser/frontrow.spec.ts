@@ -31,7 +31,7 @@ test('a member searches, filters, books two seats and cancels after signing back
   await page.getByRole('button', { name: 'All events', exact: true }).click()
   await page.getByRole('searchbox').fill('Sunset')
   await expect(page.getByRole('article')).toHaveCount(1)
-  await page.getByRole('button', { name: 'Filters' }).click()
+  await page.getByRole('button', { name: 'Filters', exact: true }).click()
   await page.getByLabel('Maximum price').fill('10')
   await page.getByRole('button', { name: 'Apply filters' }).click()
   await expect(page.getByText('No events found')).toBeVisible()

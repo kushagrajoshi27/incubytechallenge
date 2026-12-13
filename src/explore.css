@@ -1,0 +1,92 @@
+.explore { padding-top: 28px }
+.hero {
+  isolation: isolate; position: relative; overflow: hidden; border-radius: 22px;
+  background: #211149; color: #fff; display: flex; align-items: center;
+  min-height: clamp(280px, 24vw, 327px); margin-bottom: 36px; padding: 38px 4.15% 44px;
+}
+.hero .art { z-index: -2; object-position: center 44% }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #0c082add, #0b062484 38%, transparent 70%), linear-gradient(0deg,#0c062848,transparent 38%);
+}
+.hero-copy { width: min(64%, 720px) }
+.eyebrow { display: flex; align-items: center; gap: 8px; text-transform: uppercase; color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: .14em }
+.hero-copy h1 { font-size: clamp(48px, 5vw, 68px); font-weight: 800; line-height: 1.02; margin: 12px 0 17px; letter-spacing: -.052em }
+.hero-meta { font-size: 14px; font-weight: 530; color: #f5f3ff }
+.hero-meta span, .event-meta span { display: inline-flex; align-items: center; gap: 7px; overflow-wrap: anywhere }
+.hero-meta svg { width: 17px; height: 17px }
+.hero-copy b { font-size: 21px; letter-spacing: -.02em }
+.hero-copy small { color: #e6dffb; font-weight: 500; font-size: 14px }
+.slide-actions { position: absolute; right: 26px; bottom: 23px; display: flex; gap: 9px }
+.slide-actions button {
+  width: 39px; height: 39px; border-radius: 50%; border: 1px solid #ffffff6b;
+  display: grid; place-items: center; backdrop-filter: blur(9px); background: #14082559;
+}
+.slide-actions button:hover { background: #ffffff40 }
+.slide-actions svg { width: 19px }
+.dots { display: flex; gap: 6px; position: absolute; left: 50%; bottom: 23px; transform: translateX(-50%) }
+.dots i { height: 6px; width: 6px; border-radius: 9px; background: #ffffff70 }
+.dots .active { width: 23px; background: white }
+.section-head, .search-tools, .chips, .price-row { display: flex; align-items: center }
+.section-head, .price-row { justify-content: space-between; gap: 10px }
+.search-tools { gap: 12px }
+.search-tools .control { margin: 0; width: clamp(220px, 24vw, 315px); height: 44px; border-radius: 11px }
+.chips { gap: 10px; overflow-x: auto; padding: 5px 1px; margin: 15px -1px 19px; scrollbar-width: none; font-size: 14px }
+.chips::-webkit-scrollbar { display: none }
+.chip { border-radius: 40px; font-weight: 600; min-height: 39px; padding: 0 17px; font-size: 13.5px }
+.chip[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: white }
+.chip:focus-visible { outline-offset: -3px }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 23px }
+.event-card, .receipt, .manage-list {
+  background: #fff; border: 1px solid var(--border); border-radius: 18px;
+  overflow: hidden; box-shadow: var(--shadow); min-width: 0;
+}
+.event-card { display: flex; flex-direction: column }
+.cover { position: relative; overflow: hidden; aspect-ratio: 2.04; background: #eeeaf6 }
+.cover .art { transition: transform .45s }
+.event-card:hover .art { transform: scale(1.033) }
+.date-box {
+  position: absolute; top: 15px; left: 15px; background: #fffffff7; border-radius: 11px; width: 50px; height: 55px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.08;
+  box-shadow: 0 1px 6px #12112020; font-weight: 800; font-size: 22px; letter-spacing: -.04em;
+}
+.date-box span { color: #643ad4; font-size: 11px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 2px }
+.scarce { position: absolute; right: 13px; bottom: 13px; padding: 5px 10px; border-radius: 8px; background: #251217d9; color: white; font-weight: 700; font-size: 12px }
+.card-info { padding: 19px 20px 18px; display: flex; flex-direction: column; flex: 1; overflow-wrap: anywhere }
+.category-name { color: var(--purple); font-size: 12px; font-weight: 770; letter-spacing: .045em; text-transform: uppercase }
+.card-info h3 { margin: 7px 0 8px }
+.card-info p { margin-bottom: 18px }
+.price-row { border-top: 1px solid #ebebf2; padding-top: 15px; margin-top: auto }
+.price-row strong { font-size: 20px; letter-spacing: -.03em }
+.price-row button:disabled { background: #efedf5; color: #686480; opacity: 1 }
+@media (max-width: 1000px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+  .hero-copy { width: 70% }
+  .hero-meta { flex-direction: column; align-items: flex-start }
+}
+@media (max-width: 690px) {
+  .hero { min-height: 315px; padding: 65px 21px 56px; border-radius: 17px; margin-bottom: 25px; align-items: flex-end }
+  .hero .art { object-position: 72% 50% }
+  .hero::before { background: linear-gradient(90deg, #110728a6, transparent), linear-gradient(0deg, #0a041cf5, #1108278a 56%,transparent 95%) }
+  .hero-copy { width: 100% }
+  .hero-copy h1 { font-size: clamp(33px, 9.7vw, 48px); margin: 8px 0 13px }
+  .hero-meta { font-size: 12px; gap: 6px }
+  .hero-meta svg { width: 15px; height: 15px }
+  .hero-copy b { font-size: 18px }
+  .hero-copy small { font-size: 12px }
+  .hero .bright { min-height: 42px; padding-inline: 14px; font-size: 14px }
+  .hero-copy > div:last-child { gap: 12px; margin-top: 18px }
+  .dots { left: 22px; bottom: 24px; transform: none }
+  .slide-actions { bottom: 12px; right: 16px }
+  .slide-actions button { width: 31px; height: 31px }
+  .eyebrow { font-size: 10px }
+  .explore { padding-top: 17px }
+  .section-head { flex-direction: column; align-items: stretch; gap: 15px }
+  .search-tools { gap: 8px }
+  .search-tools .control { flex: 1; min-width: 0 }
+  .search-tools .secondary { padding-inline: 13px }
+  .chips { margin-top: 8px; margin-bottom: 12px; gap: 8px }
+  .chip { min-height: 36px; padding-inline: 13px; font-size: 13px }
+  .cards { grid-template-columns: minmax(0, 1fr) }
+  .card-info { padding: 16px }
+}
