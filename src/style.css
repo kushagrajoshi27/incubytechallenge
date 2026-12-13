@@ -1,6 +1,4 @@
 @import "tailwindcss" source(none);
-@import "./explore.css";
-@import "./pages.css";
 @source "./";
 
 :root {

@@ -3,7 +3,7 @@ import { artworks } from '../shared/types'
 
 const text = z.string().trim().min(1).max(120)
 const timestamp = z.iso.datetime({ offset: true }).refine(s => Number.isFinite(Date.parse(s)))
-const price = z.number().min(0).max(1_000_000)
+export const price = z.number().min(0).max(1_000_000)
   .refine(n => Number(n.toFixed(2)) === n, 'Use at most two decimal places.')
 export const count = z.int().positive().max(1_000_000)
 export const pathId = z.string().regex(/^[1-9]\d*$/, 'Invalid ID.').transform(Number).pipe(z.int())

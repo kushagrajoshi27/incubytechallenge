@@ -5,7 +5,9 @@ import type { Booking } from '../shared/types'
 import { addSeats, eventDetails, findEvent, paise } from './catalog'
 import { transaction } from './db'
 import { HttpError } from './errors'
-import { count, pathId } from './validation'
+import { count, pathId, price } from './validation'
+
+const reservation = z.object({ tickets: count, expectedPrice: price.optional() })
 
 // Include retired events for historical receipts. Only the price is frozen at purchase.
 const receipt = `
@@ -25,11 +27,15 @@ function bookingDetails(row: Record<string, SQLOutputValue>): Booking {
   }
 }
 
-function book(db: DatabaseSync, userId: number, eventId: number, tickets: number, now: () => number) {
+function book(db: DatabaseSync, userId: number, eventId: number, input: z.infer<typeof reservation>, now: () => number) {
+  const { tickets, expectedPrice } = input
   return transaction(db, () => {
     const event = findEvent(db, eventId)
     const bookedAt = now()
     if (Date.parse(event.startsAt) <= bookedAt) throw new HttpError(409, 'This event has already started.')
+    if (expectedPrice !== undefined && expectedPrice !== event.price) {
+      throw new HttpError(409, 'The ticket price has changed. Close this window and check the new price.')
+    }
     const result = db.prepare(`
       UPDATE events SET available = available - ?, version = version + 1
       WHERE id = ? AND available >= ?
@@ -64,8 +70,8 @@ export function bookingRoutes(db: DatabaseSync, now: () => number) {
   const router = Router()
 
   router.post('/events/:id/book', (req, res) => {
-    const { tickets } = z.object({ tickets: count }).parse(req.body)
-    res.status(201).json(book(db, res.locals.user.id, pathId.parse(req.params.id), tickets, now))
+    const input = reservation.parse(req.body)
+    res.status(201).json(book(db, res.locals.user.id, pathId.parse(req.params.id), input, now))
   })
 
   router.get('/bookings/me', (_req, res) => {

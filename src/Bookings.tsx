@@ -32,7 +32,9 @@ export function TicketPicker({ event, now, close }: { event: EventDetails, now: 
     <form onSubmit={e => {
       e.preventDefault()
       if (!valid || started) return
-      run(async () => setReceipt(await api<Booking>('/events/' + event.id + '/book', 'POST', { tickets: amount })))
+      run(async () => setReceipt(await api<Booking>('/events/' + event.id + '/book', 'POST', {
+        tickets: amount, expectedPrice: event.price,
+      })))
     }}>
       <div className="ticket-step">
         <div><strong>Tickets</strong><p className="muted text-sm">{event.seatsAvailable} available</p></div>

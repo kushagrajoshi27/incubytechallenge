@@ -150,7 +150,7 @@ export function Explore({ version, refresh }: PageProps) {
         return <button key={name} className="chip" aria-pressed={(filters.category || '') === category}
           onClick={() => setFilters({ ...filters, category })}><Icon size={16} />{name}</button>
       })}
-      {filtered && <button className="text-btn ml-auto shrink-0" onClick={clear}><X size={15} />Clear filters</button>}
+      {filtered && items.length > 0 && <button className="text-btn ml-auto shrink-0" onClick={clear}><X size={15} />Clear filters</button>}
     </div>
     {error || (loading && !items.length) ? <LoadState error={error} retry={refresh} /> :
       !items.length ? <section className="empty"><Search /><h3>{filtered ? 'No events found' : 'No upcoming events'}</h3>
