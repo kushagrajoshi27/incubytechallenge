@@ -134,4 +134,4 @@ The useful part of this workflow was being able to turn a business rule into a f
 
 AI sped up the feedback loop. It also made it easy to accept assumptions about deletion, time zones and inventory without examining them. Those decisions are documented above so they can be checked against the behavior of the app.
 
-The [prompts folder](prompts/) contains the visible user and assistant messages from both Codex sessions through the packaging update. Local attachment paths and private session metadata are redacted. The two identical pasted attachments share one copy. AI-created commits identify OpenAI Codex as the Git author. They omit the separate co-author trailer required by the assessment.
+The [prompts folder](prompts/) contains the visible user and assistant messages from both Codex sessions through the packaging update. Local attachment paths and private session metadata are redacted. The two identical pasted attachments share one copy. AI-created commits identify OpenAI Codex as the Git author. 
