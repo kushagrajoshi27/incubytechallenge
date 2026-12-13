@@ -9,3 +9,19 @@ export interface Session {
   user: User
   token: string
 }
+
+export const artworks = ['festival', 'sunset', 'cricket', 'comedy', 'pottery', 'tech', 'dance', 'run', 'jazz'] as const
+export type Artwork = typeof artworks[number]
+
+export interface EventDetails {
+  id: number
+  version: number
+  code: string
+  name: string
+  venue: string
+  category: string
+  startsAt: string
+  price: number
+  seatsAvailable: number
+  artwork: Artwork
+}
