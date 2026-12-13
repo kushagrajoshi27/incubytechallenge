@@ -63,6 +63,18 @@ it('cannot oversell the last seats when requests compete', async () => {
   expect(body).toHaveLength(1)
 })
 
+it('rejects a stale price quote without reserving seats and accepts a fresh one', async () => {
+  const { url, admin, member, seats } = await setup()
+  await f.api.put(url).set(admin).send({ price: 15.25 }).expect(200)
+  const reserve = (expectedPrice: number) => f.api.post(url + '/book').set(member)
+    .send({ tickets: 1, expectedPrice })
+  const error = await reserve(event.price).expect(409)
+  expect(error.body.error).toMatch(/price.*changed/i)
+  expect(await seats()).toBe(3)
+  const { body } = await reserve(15.25).expect(201)
+  expect(body.totalPrice).toBe(15.25)
+})
+
 it('allows only the owner to cancel, restores seats exactly once and retains history', async () => {
   const { book, admin, url, member, cancel, seats } = await setup()
   const { body } = await book(2).expect(201)

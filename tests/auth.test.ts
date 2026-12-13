@@ -3,6 +3,16 @@ import { credentials, useFixture } from './fixture'
 
 const f = useFixture()
 
+it('responds with JSON errors for bad input, large requests and missing routes', async () => {
+  const login = '/api/auth/login'
+  const bad = await f.api.post(login).type('json').send('{').expect(400)
+  expect(bad.body.error).toMatch(/JSON/)
+  await f.api.post(login).send({ password: 'x'.repeat(17_000) }).expect(413)
+  const headers = await f.register()
+  const missing = await f.api.get('/api/missing').set(headers).expect(404)
+  expect(missing.body.error).toMatch(/not found/i)
+})
+
 it('requires a valid bearer token on private routes', async () => {
   await f.api.get('/api/auth/me').expect(401)
   await f.api.get('/api/auth/me').set('Authorization', 'Bearer fake').expect(401)
