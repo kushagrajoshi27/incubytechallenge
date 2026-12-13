@@ -86,6 +86,10 @@ export function addSeats(db: DatabaseSync, id: number, seats: number) {
 }
 
 export function removeEvent(db: DatabaseSync, id: number) {
-  const result = db.prepare('UPDATE events SET deleted = 1 WHERE id = ? AND deleted = 0').run(id)
-  if (!result.changes) throw new HttpError(404, 'Event not found.')
+  transaction(db, () => {
+    findEvent(db, id)
+    const active = db.prepare("SELECT 1 FROM bookings WHERE event_id = ? AND status = 'confirmed'").get(id)
+    if (active) throw new HttpError(409, 'Events with confirmed bookings cannot be deleted.')
+    db.prepare('UPDATE events SET deleted = 1 WHERE id = ?').run(id)
+  })
 }

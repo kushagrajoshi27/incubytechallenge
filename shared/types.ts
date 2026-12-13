@@ -25,3 +25,13 @@ export interface EventDetails {
   seatsAvailable: number
   artwork: Artwork
 }
+
+export interface Booking {
+  id: number
+  tickets: number
+  unitPrice: number
+  totalPrice: number
+  bookedAt: string
+  status: 'confirmed' | 'cancelled'
+  event: EventDetails
+}

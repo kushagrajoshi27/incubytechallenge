@@ -36,6 +36,18 @@ export function openDatabase(file = resolve(process.env.DB_PATH || 'data/frontro
     ) STRICT;
     CREATE UNIQUE INDEX IF NOT EXISTS active_code ON events(code) WHERE deleted = 0;
     CREATE INDEX IF NOT EXISTS upcoming ON events(starts_at) WHERE deleted = 0;
+    CREATE TABLE IF NOT EXISTS bookings (
+      id INTEGER PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id),
+      event_id INTEGER NOT NULL REFERENCES events(id),
+      tickets INTEGER NOT NULL CHECK(tickets > 0),
+      unit_paise INTEGER NOT NULL CHECK(unit_paise >= 0),
+      total_paise INTEGER NOT NULL CHECK(total_paise = unit_paise * tickets),
+      booked_at INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('confirmed', 'cancelled'))
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS receipts ON bookings(user_id, booked_at DESC);
+    CREATE INDEX IF NOT EXISTS attendees ON bookings(event_id, status);
   `)
   return db
 }
