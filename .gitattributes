@@ -3,3 +3,5 @@
 *.webp binary
 *.jpg binary
 *.woff2 binary
+prompts/*.txt -text
+prompts/*.jsonl -text
